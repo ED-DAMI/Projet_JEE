@@ -1,0 +1,65 @@
+# ==================== TYPES ====================
+
+type User {
+    id: ID!
+    firstName: String!
+    lastName: String!
+    email: String!
+    imageUrl: String
+    createdAt: String!
+    updatedAt: String
+    roles: [Role!]!
+}
+
+type Role {
+    id: ID!
+    name: String!
+    description: String
+}
+
+# ==================== QUERIES ====================
+#    nom de la methode (parametres) : type de retour
+
+type Query {
+    userById(id: ID!): User
+    userByEmail(email: String!): User
+    allUsers: [User!]!
+    usersByRole(roleName: String!): [User!]!
+    allRoles: [Role!]!
+}
+
+# ==================== MUTATIONS ====================
+
+type Mutation {
+    # Créer un utilisateur
+    createUser(input: CreateUserInput!): User!
+
+    # Mettre à jour un utilisateur
+    updateUser(id: ID!, input: UpdateUserInput!): User!
+
+    # Supprimer un utilisateur
+    deleteUser(id: ID!): Boolean!
+
+    # Assigner un rôle à un utilisateur
+    assignRole(userId: ID!, roleName: String!): User!
+
+    # Retirer un rôle d'un utilisateur
+    removeRole(userId: ID!, roleName: String!): User!
+}
+
+# ==================== INPUT TYPES ====================
+
+input CreateUserInput {
+    firstName: String!
+    lastName: String!
+    email: String!
+    password: String!
+    roleNames: [String!]!
+}
+
+input UpdateUserInput {
+    firstName: String
+    lastName: String
+    email: String
+    imageUrl: String
+}
