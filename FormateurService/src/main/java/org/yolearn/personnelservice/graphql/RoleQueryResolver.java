@@ -9,11 +9,15 @@ import org.yolearn.personnelservice.repository.RoleRepository;
 import java.util.List;
 
 @Controller
-@RequiredArgsConstructor
+
 public class RoleQueryResolver {
 
     private final RoleRepository roleRepository;
-//    private RoleRepository roleRepository;
+
+    public RoleQueryResolver(RoleRepository roleRepository) {
+        this.roleRepository = roleRepository;
+    }
+    //    private RoleRepository roleRepository;
 //
 //    public RoleQueryResolver(RoleRepository roleRepository) {
 //        this.roleRepository = roleRepository;

@@ -12,11 +12,15 @@ import org.yolearn.personnelservice.entities.User;
 import org.yolearn.personnelservice.service.UserService;
 
 @Controller
-@RequiredArgsConstructor
+
 public class UserMutationResolver {
 
     private final UserService userService;
-//    private UserService userService;
+
+    public UserMutationResolver(UserService userService) {
+        this.userService = userService;
+    }
+    //    private UserService userService;
 //
 //    public UserMutationResolver(UserService userService) {
 //        this.userService = userService;

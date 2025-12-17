@@ -17,12 +17,18 @@ import java.util.List;
 
 @Service
 @Transactional
-@RequiredArgsConstructor
+
 public class UserService {
 
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
+
+    public UserService(UserRepository userRepository, RoleRepository roleRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.roleRepository = roleRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     public User findById(Long id) {
         return userRepository.findById(id)

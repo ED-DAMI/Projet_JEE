@@ -1,5 +1,6 @@
 package org.yolearn.personnelservice.graphql;
 
+import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
@@ -11,12 +12,15 @@ import org.yolearn.personnelservice.service.UserService;
 import java.util.List;
 
 @Controller
-@RequiredArgsConstructor
+
 public class UserQueryResolver {
 
     private final UserService userService;
 
-//    private UserService userService;
+    public UserQueryResolver(UserService userService) {
+        this.userService = userService;
+    }
+    //    private UserService userService;
 //
 //    public UserQueryResolver(UserService userService) {
 //        this.userService = userService;

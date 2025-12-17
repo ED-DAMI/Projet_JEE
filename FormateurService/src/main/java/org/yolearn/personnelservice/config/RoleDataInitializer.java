@@ -1,6 +1,7 @@
 package org.yolearn.personnelservice.config;
 
 import jakarta.annotation.PostConstruct;
+import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -8,10 +9,14 @@ import org.yolearn.personnelservice.entities.Role;
 import org.yolearn.personnelservice.repository.RoleRepository;
 
 @Component
-@RequiredArgsConstructor
+
 public class RoleDataInitializer {
 
     private final RoleRepository roleRepository;
+
+    public RoleDataInitializer(RoleRepository roleRepository) {
+        this.roleRepository = roleRepository;
+    }
 
     @PostConstruct
     @Transactional

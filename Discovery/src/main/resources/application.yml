@@ -1,0 +1,18 @@
+server:
+  port: 8761 # Port standard pour Eureka
+
+spring:
+  application:
+    name: discovery-service
+
+eureka:
+  client:
+    # false = ne pas s'enregistrer soi-même (car c'est le serveur)
+    register-with-eureka: false
+    # false = ne pas télécharger le registre (car c'est lui qui le détient)
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  server:
+
+    wait-time-in-ms-when-sync-empty: 0
