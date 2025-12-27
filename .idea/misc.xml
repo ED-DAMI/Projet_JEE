@@ -17,15 +17,17 @@
         <option value="$PROJECT_DIR$/Gateway/pom.xml" />
         <option value="$PROJECT_DIR$/Discovery/pom.xml" />
         <option value="$PROJECT_DIR$/Formation/pom.xml" />
+        <option value="$PROJECT_DIR$/FeedbackService/pom.xml" />
+        <option value="$PROJECT_DIR$/Feedback/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">
       <set>
+        <option value="$PROJECT_DIR$/FeedbackService/pom.xml" />
         <option value="$PROJECT_DIR$/FormationService/pom.xml" />
         <option value="$PROJECT_DIR$/nscriptionService/pom.xml" />
       </set>
     </option>
-    <option name="workspaceImportForciblyTurnedOn" value="true" />
   </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_21" project-jdk-name="21" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/out" />

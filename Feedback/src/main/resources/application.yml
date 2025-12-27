@@ -1,0 +1,62 @@
+spring:
+  application:
+    name: feedback-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/feedback_db
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/yolearn
+          jwk-set-uri: http://localhost:8080/realms/yolearn/protocol/openid-connect/certs
+
+server:
+  port: 8083
+  error:
+    include-message: always
+    include-binding-errors: always
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"  # expose tous les endpoints
+  endpoint:
+    health:
+      show-details: always  # affiche tous les détails du health
+
+logging:
+  level:
+    org.yolearn: DEBUG
+    org.springframework.security: DEBUG
+
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+#    fetch-registry: true
+#    register-with-eureka: true
+#  instance:
+#    prefer-ip-address: true
+#    instance-id: ${spring.application.name}:${server.port}

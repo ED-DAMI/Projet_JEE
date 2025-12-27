@@ -4,6 +4,8 @@
     <file url="file://$PROJECT_DIR$/AttestationService/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/Discovery/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/EvaluationService/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Feedback/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/FeedbackService/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/FormateurService/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/Formation/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/FormationService/src/main/java" charset="UTF-8" />
