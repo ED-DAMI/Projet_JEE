@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: evaluation
+  data:
+    elasticsearch:
+      client:
+        reactive:
+          endpoints: localhost:9200
+        # Pour client REST synchrone (plus courant)
+        rest:
+          uris: http://localhost:9200
+          connection-timeout: 1000
+          read-timeout: 3000
+
+server:
+  port: 8080

@@ -14,7 +14,14 @@ spring:
                  uri: lb://FORMATION
                  predicates:
                    - Path= /api/formations/**
-
+               - id: r2
+                 uri: lb://FORMATEURSERVICE
+                 predicates:
+                   - Path= /api/FORMATEUR
+               - id: r3
+                 uri: lb://EVALUATION
+                 predicates:
+                   - Path= /api/EVALUATION
 eureka:
   client:
     service-url:
