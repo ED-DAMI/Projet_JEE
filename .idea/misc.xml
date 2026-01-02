@@ -20,6 +20,7 @@
         <option value="$PROJECT_DIR$/FeedbackService/pom.xml" />
         <option value="$PROJECT_DIR$/Feedback/pom.xml" />
         <option value="$PROJECT_DIR$/evaluation/pom.xml" />
+        <option value="$PROJECT_DIR$/admin/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">
@@ -27,6 +28,7 @@
         <option value="$PROJECT_DIR$/EvaluationService/pom.xml" />
         <option value="$PROJECT_DIR$/FeedbackService/pom.xml" />
         <option value="$PROJECT_DIR$/FormationService/pom.xml" />
+        <option value="$PROJECT_DIR$/admin/pom.xml" />
         <option value="$PROJECT_DIR$/nscriptionService/pom.xml" />
       </set>
     </option>

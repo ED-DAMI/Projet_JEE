@@ -10,7 +10,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-// pour mapper les exception : obtenir l'erreur au lieu de son numero
 @Component
 public class GraphQLExceptionHandler extends DataFetcherExceptionResolverAdapter {
     @Override

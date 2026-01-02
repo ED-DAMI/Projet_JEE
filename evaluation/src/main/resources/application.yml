@@ -1,16 +1,26 @@
 spring:
   application:
     name: evaluation
+
   data:
     elasticsearch:
       client:
         reactive:
           endpoints: localhost:9200
-        # Pour client REST synchrone (plus courant)
         rest:
           uris: http://localhost:9200
           connection-timeout: 1000
           read-timeout: 3000
 
+eureka:
+  instance:
+    hostname: localhost
+    ip-address: 127.0.0.1
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+
 server:
-  port: 8080
+  port: 8081

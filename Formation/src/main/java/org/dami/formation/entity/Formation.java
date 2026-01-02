@@ -2,7 +2,6 @@ package org.dami.formation.entity;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-
 import java.time.LocalDate;
 import java.util.List;
 
@@ -16,9 +15,10 @@ public class Formation {
     private String niveau;
     private String image;
     private LocalDate derniereMiseAJour;
-
-
-
+    private double prix;
+    public boolean publier;
+    @ManyToOne
+    private Categorie categorie;
 
 
     @OneToMany(mappedBy = "formation", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
@@ -28,13 +28,15 @@ public class Formation {
     // Constructeurs
     public Formation() {}
 
-    public Formation(Long id, String titre, String description, String niveau, String image, List<Cours> cours) {
+    public Formation(Long id, String titre, String description, String niveau, boolean publier, String image, double prix, List<Cours> cours) {
         this.id = id;
         this.titre = titre;
         this.description = description;
         this.niveau = niveau;
         this.image = image;
+        this.prix = prix;
         this.cours = cours;
+        this.publier=publier;
     }
     public LocalDate getDerniereMiseAJour() {
         return derniereMiseAJour;
@@ -75,5 +77,32 @@ public class Formation {
                 ", image='" + image + '\'' +
                 ", cours=" + cours +
                 '}';
+    }
+
+    public double getPrix() {
+        return prix;
+    }
+
+    public Formation setPrix(double prix) {
+        this.prix = prix;
+        return this;
+    }
+
+    public boolean isPublier() {
+        return publier;
+    }
+
+    public Formation setPublier(boolean publier) {
+        this.publier = publier;
+        return this;
+    }
+
+    public Categorie getCategorie() {
+        return categorie;
+    }
+
+    public Formation setCategorie(Categorie categorie) {
+        this.categorie = categorie;
+        return this;
     }
 }

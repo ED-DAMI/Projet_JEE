@@ -23,9 +23,6 @@ import java.util.*;
 public class FileUploadController {
 
     private final String UPLOAD_DIR = "uploads";
-
-    // Injection du port n'est souvent plus nécessaire si on utilise ServletUriComponentsBuilder,
-    // mais je le laisse pour respecter votre logique si besoin.
     @Value("${server.port}")
     private String serverPort;
 

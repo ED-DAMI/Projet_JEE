@@ -7,21 +7,22 @@ spring:
 
   cloud:
     gateway:
-         server:
-           webflux:
-             routes:
-               - id: r1
-                 uri: lb://FORMATION
-                 predicates:
-                   - Path= /api/formations/**
-               - id: r2
-                 uri: lb://FORMATEURSERVICE
-                 predicates:
-                   - Path= /api/FORMATEUR
-               - id: r3
-                 uri: lb://EVALUATION
-                 predicates:
-                   - Path= /api/EVALUATION
+      server:
+        webflux:
+          routes:
+            - id: r1
+              uri: lb://FORMATION
+              predicates:
+                - Path= /api/formations/**
+            - id: r2
+              uri: lb://FORMATEURSERVICE
+              predicates:
+                - Path= /api/FORMATEUR
+            - id: r3
+              uri: lb://EVALUATION
+              predicates:
+                - Path= /api/evaluations/**
+
 eureka:
   client:
     service-url:
