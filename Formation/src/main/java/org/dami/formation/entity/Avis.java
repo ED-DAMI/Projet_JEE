@@ -4,38 +4,41 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
 @Entity
-public class avis {
+public class Avis {
     @Id
-    private long id;
-    private String email;
+    private Long id;
+    private String userEmail;
     private long formationId;
     private String commentaire;
 
-    public avis(long id, String email, long formationId, String commentaire) {
+    public Avis(Long id, String userEmail, long formationId, String commentaire) {
         this.id = id;
-        this.email = email;
+        this.userEmail = userEmail;
         this.formationId = formationId;
         this.commentaire = commentaire;
     }
 
-    public avis() {
+    public Avis() {
     }
 
-    public long getId() {
-        return id;
-    }
 
-    public avis setId(long id) {
+
+    public Avis setId(long id) {
         this.id = id;
         return this;
     }
 
-    public String getEmail() {
-        return email;
+    public Avis setId(Long id) {
+        this.id = id;
+        return this;
     }
 
-    public avis setEmail(String email) {
-        this.email = email;
+    public String getUserEmail() {
+        return userEmail;
+    }
+
+    public Avis setUserEmail(String userEmail) {
+        this.userEmail = userEmail;
         return this;
     }
 
@@ -43,7 +46,7 @@ public class avis {
         return formationId;
     }
 
-    public avis setFormationId(long formationId) {
+    public Avis setFormationId(long formationId) {
         this.formationId = formationId;
         return this;
     }
@@ -52,7 +55,7 @@ public class avis {
         return commentaire;
     }
 
-    public avis setCommentaire(String commentaire) {
+    public Avis setCommentaire(String commentaire) {
         this.commentaire = commentaire;
         return this;
     }

@@ -25,9 +25,11 @@
     </option>
     <option name="ignoredFiles">
       <set>
+        <option value="$PROJECT_DIR$/AttestationService/pom.xml" />
         <option value="$PROJECT_DIR$/EvaluationService/pom.xml" />
         <option value="$PROJECT_DIR$/FeedbackService/pom.xml" />
         <option value="$PROJECT_DIR$/FormationService/pom.xml" />
+        <option value="$PROJECT_DIR$/InscriptionService/pom.xml" />
         <option value="$PROJECT_DIR$/admin/pom.xml" />
         <option value="$PROJECT_DIR$/nscriptionService/pom.xml" />
       </set>

@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-public class Formation {
+public class Formation extends Categorie {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -76,6 +76,7 @@ public class Formation {
                 ", niveau='" + niveau + '\'' +
                 ", image='" + image + '\'' +
                 ", cours=" + cours +
+                "  dernier Miseajour"+ derniereMiseAJour+'\'' +
                 '}';
     }
 
