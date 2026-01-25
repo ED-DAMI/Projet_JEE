@@ -1,83 +1,56 @@
 package org.dami.formation.resources;
 
 import org.dami.formation.entity.Formation;
-import org.dami.formation.repository.FormationRepo;
+import org.dami.formation.service.FormationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
-@RestController // Remplace @Component et gère implicitement le JSON
-@RequestMapping("/api/formations") // Remplace @Path au niveau de la classe
+@RestController
+@RequestMapping("/api/formations")
+//@CrossOrigin(origins = "*") // Autoriser le frontend (Angular/React)
 public class FormationController {
+    private final FormationService formationService;
 
-    private final FormationRepo formationRepo;
-
-    public FormationController(FormationRepo formationRepo) {
-        this.formationRepo = formationRepo;
+    public FormationController(FormationService formationService) {
+        this.formationService = formationService;
     }
 
     @PostMapping
-    public ResponseEntity<?> createFormation(@RequestBody Formation formation) { // @RequestBody pour le JSON
-        if (formation == null || formation.getTitre() == null || formation.getTitre().isEmpty()) {
-            return ResponseEntity.badRequest()
-                    .body("Le titre de la formation est obligatoire.");
-        }
-
-        formation.setDerniereMiseAJour(LocalDate.now());
-        Formation saved = formationRepo.save(formation);
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<?> getFormation(@PathVariable("id") long id) { // @PathVariable remplace @PathParam
-        Optional<Formation> optional = formationRepo.findById(id);
-        return optional.map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body((Formation) null)); // Cast pour éviter l'ambiguïté, ou retourner un objet d'erreur
+    public ResponseEntity<Formation> create(@RequestBody Formation formation) {
+        return new ResponseEntity<>(formationService.createFormation(formation), HttpStatus.CREATED);
     }
 
     @GetMapping
-    public ResponseEntity<List<Formation>> getAllFormation() {
-        List<Formation> formations = formationRepo.findAll();
-        return ResponseEntity.ok(formations);
+    public ResponseEntity<List<Formation>> getAll() {
+        return ResponseEntity.ok(formationService.getAllFormations());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Formation> getOne(@PathVariable Long id) {
+        return formationService.getFormationById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateFormation(@PathVariable("id") long id, @RequestBody Formation newData) {
-        Optional<Formation> optional = formationRepo.findById(id);
-        if (optional.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("Formation avec id " + id + " introuvable.");
+    public ResponseEntity<Formation> update(@PathVariable Long id, @RequestBody Formation formation) {
+        try {
+         return ResponseEntity.ok(formationService.updateFormation(id, formation));
+
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
         }
-
-        Formation formation = optional.get();
-
-        if (newData.getTitre() != null) formation.setTitre(newData.getTitre());
-
-        formation.setDerniereMiseAJour(LocalDate.now());
-
-        Formation updated = formationRepo.save(formation);
-
-        return ResponseEntity.ok(updated);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteFormation(@PathVariable("id") long id) {
-        Optional<Formation> optional = formationRepo.findById(id);
-
-        if (optional.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("Impossible de supprimer : Formation introuvable.");
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        try {
+            formationService.deleteFormation(id);
+            return ResponseEntity.noContent().build();
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
         }
-
-        formationRepo.deleteById(id);
-        System.out.println("formation supprimée avec succès " + id);
-
-        return ResponseEntity.noContent().build(); // Renvoie 204 No Content
     }
 }

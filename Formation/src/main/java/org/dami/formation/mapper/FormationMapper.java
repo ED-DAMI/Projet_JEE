@@ -7,7 +7,7 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface FormationMapper {
-    // On mappe l'attribut 'nom' de l'objet Categorie vers le champ 'categorie' (String) du DTO
+
     @Mapping(source = "categorie.nom", target = "categorie")
     FormationDto toDto(Formation formation);
 

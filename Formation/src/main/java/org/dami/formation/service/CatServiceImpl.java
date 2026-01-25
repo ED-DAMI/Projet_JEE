@@ -33,4 +33,9 @@ public class CatServiceImpl implements CatService {
     public void remove(String name) {
         categorieRepo.deleteById(name);
     }
+
+    @Override
+    public List<Categorie> getAll() {
+        return categorieRepo.findAll();
+    }
 }

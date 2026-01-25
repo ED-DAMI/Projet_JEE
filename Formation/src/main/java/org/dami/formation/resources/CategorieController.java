@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/formation/categories")
-@CrossOrigin("*")
+@RequestMapping("/api/formations/categories")
+//@CrossOrigin("*")
 public class CategorieController {
 
     private final CatService catService;
@@ -21,9 +21,9 @@ public class CategorieController {
     }
 
     // 🔹 GET : récupérer les noms des catégories
-    @GetMapping("/names")
-    public ResponseEntity<List<String>> getCategorieNames() {
-        return ResponseEntity.ok(catService.getCategorieNames());
+    @GetMapping()
+    public ResponseEntity<List<Categorie>> getCategorieNames() {
+        return ResponseEntity.ok(catService.getAll());
     }
 
 
@@ -38,4 +38,9 @@ public class CategorieController {
         catService.remove(name);
         return ResponseEntity.noContent().build();
     }
+    @GetMapping("/test")
+    public String test() {
+        return "Formation OK";
+    }
+
 }
