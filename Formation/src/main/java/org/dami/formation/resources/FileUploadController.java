@@ -19,9 +19,8 @@ import java.nio.file.StandardCopyOption;
 import java.util.*;
 
 @RestController
-@RequestMapping("/file")
+@RequestMapping("api/file")
 public class FileUploadController {
-
     private final String UPLOAD_DIR = "uploads";
     @Value("${server.port}")
     private String serverPort;
@@ -82,7 +81,7 @@ public class FileUploadController {
             // Construction de l'URL (Plus robuste avec ServletUriComponentsBuilder)
             // Cela génère http://localhost:8080/formation/api/file/{filename} automatiquement
             String fileUrl = ServletUriComponentsBuilder.fromCurrentContextPath()
-                    .path("/formation/api/file/")
+                    .path("/api/file/")
                     .path(newFileName)
                     .toUriString();
 
