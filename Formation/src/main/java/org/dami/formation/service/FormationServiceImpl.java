@@ -1,17 +1,22 @@
 package org.dami.formation.service;
+import org.dami.formation.dto.FormationDashboardDTO;
 import org.dami.formation.entity.Formation;
+import org.dami.formation.entity.Statistique;
 import org.dami.formation.repository.FormationRepo;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class FormationServiceImpl implements FormationService {
     private final FormationRepo formationRepo;
+    private final StatistiqueService statistiqueService;
 
-    public FormationServiceImpl(FormationRepo formationRepo) {
+    public FormationServiceImpl(FormationRepo formationRepo, StatistiqueService statistiqueService) {
         this.formationRepo = formationRepo;
+        this.statistiqueService = statistiqueService;
     }
 
     @Override
@@ -80,5 +85,32 @@ public class FormationServiceImpl implements FormationService {
         } else {
             throw new RuntimeException("Formation introuvable pour suppression");
         }
+    }
+
+    public List<FormationDashboardDTO> getFormationsForDashboard() {
+        List<Formation> formations = formationRepo.findAll();
+
+        return formations.stream().map(f -> {
+            // 1. Récupérer les vraies statistiques pour cette formation
+
+            Statistique stats = statistiqueService.getStatistiquesByFormationId(f.getId());
+
+            // 2. Mapper vers le DTO
+            return new FormationDashboardDTO(
+                    f.getId(),
+                    f.getTitre(),
+                    f.getImage(),
+                    (f.getCategorie() != null) ? f.getCategorie().getName() : "Non classé",
+                    f.getPrix(),
+                    f.isPublier(),
+                    f.getDerniereMiseAJour(), // Assurez-vous que c'est bien LocalDate ou convertissez-le
+
+                    // Données statistiques réelles
+                    stats.getNbInscrits(),
+                    stats.getNoteMoyenne(),
+                    stats.getChiffreAffaires(),
+                    stats.getTauxCompletion()
+            );
+        }).collect(Collectors.toList());
     }
 }

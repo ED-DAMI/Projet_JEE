@@ -19,7 +19,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.*;
 
 @RestController
-@RequestMapping("api/file")
+@RequestMapping("/api/file")
 public class FileUploadController {
     private final String UPLOAD_DIR = "uploads";
     @Value("${server.port}")

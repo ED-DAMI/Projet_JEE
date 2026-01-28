@@ -13,18 +13,11 @@ import java.util.List;
 
 @SpringBootApplication
 public class FormationApplication {
-
     public static void main(String[] args) {
         SpringApplication.run(FormationApplication.class, args);
     }
-
     // 🔹 Affichage des formations existantes
-    @Bean
-    CommandLineRunner start(FormationRepo formationRepo) {
-        return args -> {
-            formationRepo.findAll().forEach(System.out::println);
-        };
-    }
+
 
     // 🔹 Initialisation des données
     //@Bean

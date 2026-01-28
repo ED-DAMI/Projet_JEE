@@ -9,6 +9,7 @@ public class Avis {
     private Long id;
     private String userEmail;
     private long formationId;
+    private float Note;
     private String commentaire;
 
     public Avis(Long id, String userEmail, long formationId, String commentaire) {

@@ -21,6 +21,7 @@
         <option value="$PROJECT_DIR$/Feedback/pom.xml" />
         <option value="$PROJECT_DIR$/evaluation/pom.xml" />
         <option value="$PROJECT_DIR$/admin/pom.xml" />
+        <option value="$PROJECT_DIR$/ChatbotService/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">

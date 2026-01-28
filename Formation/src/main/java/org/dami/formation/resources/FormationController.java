@@ -1,5 +1,6 @@
 package org.dami.formation.resources;
 
+import org.dami.formation.dto.FormationDashboardDTO;
 import org.dami.formation.entity.Formation;
 import org.dami.formation.service.FormationService;
 import org.springframework.http.HttpStatus;
@@ -20,6 +21,11 @@ public class FormationController {
     @PostMapping
     public ResponseEntity<Formation> create(@RequestBody Formation formation) {
         return new ResponseEntity<>(formationService.createFormation(formation), HttpStatus.CREATED);
+    }
+    @GetMapping("/dashboard")
+    public ResponseEntity<List<FormationDashboardDTO>> getDashboardData() {
+        List<FormationDashboardDTO> data = formationService.getFormationsForDashboard();
+        return ResponseEntity.ok(data);
     }
 
     @GetMapping

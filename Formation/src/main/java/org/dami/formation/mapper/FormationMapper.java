@@ -7,8 +7,6 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface FormationMapper {
-
     @Mapping(source = "categorie.nom", target = "categorie")
     FormationDto toDto(Formation formation);
-
 }
